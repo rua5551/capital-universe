@@ -1,0 +1,2 @@
+Pyodide 314.0.8, Mozilla Public License 2.0.
+Source and license: https://github.com/pyodide/pyodide/tree/314.0.8

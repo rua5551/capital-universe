@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN" data-universe-mode="public">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAPITAL UNIVERSE · 星空</title><link rel="stylesheet" href="./assets/sky.css"><link rel="stylesheet" href="./assets/layout.css?v=20261201-sector"></head>
+<body>
+<section id="universe-stage" aria-label="资本星空">
+<div id="graph" aria-label="可旋转的企业融资星图"></div>
+<div id="graph-labels" aria-label="技术星团入口"></div>
+<header><a class="brand" href="./"><span class="brand-mark">✦</span> CAPITAL UNIVERSE<small>具身智能 · 资本观察</small></a></header>
+<form id="filters"><label>融资日期 <input type="date" id="start" value="2025-01-01" required></label><span>—</span><input type="date" id="end" aria-label="结束日期" required><button>应用</button><button type="button" id="refresh">更新数据</button><span id="sync" role="status"></span></form>
+<aside id="navigation"><div id="metrics"></div><button id="home" class="text-button">行业全景</button><div id="sectors"></div></aside>
+<section id="search-panel"><input id="search" type="search" placeholder="搜索企业简称 / 全称" aria-label="搜索企业"><div id="results"></div></section>
+<section id="context"><div id="crumb">行业全景</div><h1 id="heading">行业全景</h1><p id="subtitle">正在读取研究数据…</p><details id="tag-picker"><summary>技术标签（供参考） <span id="tag-picker-count"></span></summary><div id="tags"></div></details><p id="tag-scope" class="tag-note" hidden></p></section>
+<aside id="company-rail" hidden aria-label="当前筛选企业"><div class="rail-heading"><h2>融资企业</h2></div><p id="rail-count"></p><div id="rail-cards"></div></aside>
+<button id="expand-board" hidden aria-label="展开企业看板" aria-expanded="false" title="展开企业看板">‹</button>
+<section id="enterprise-board" hidden aria-label="企业投融资看板">
+  <div class="board-heading"><div><span class="eyebrow">CAPITAL DIRECTORY</span><h2>企业投融资看板</h2></div><button id="collapse-board">收起看板</button></div>
+  <form id="board-filters">
+    <label>企业名称<input id="board-query" type="search" placeholder="搜索简称或全称"></label>
+    <label>主赛道<select id="board-sector"></select></label>
+    <details id="board-tag-picker"><summary>技术标签 <span id="board-tag-summary">全部</span></summary><div class="tag-mode"><label>匹配方式 <select id="board-tag-mode"><option value="AND">同时拥有所选标签</option><option value="OR">拥有任一所选标签</option></select></label><button type="button" id="board-tags-clear">清空标签</button></div><div id="board-tag-options"></div></details>
+    <label>融资起始日期<input id="board-start" type="date" required></label>
+    <label>融资结束日期<input id="board-end" type="date" required></label>
+    <label>金额状态<select id="board-amount-mode"><option value="all">全部企业</option><option value="known">有准确已披露金额</option><option value="unknown">未披露准确金额</option></select></label>
+    <label>累计金额下限 · 亿元<input id="board-min" type="number" min="0" step="any" placeholder="不限"></label>
+    <label>累计金额上限 · 亿元<input id="board-max" type="number" min="0" step="any" placeholder="不限"></label>
+    <button id="board-apply">应用筛选</button><button id="board-reset" type="button">查看全行业</button>
+  </form>
+  <p class="board-scope">已披露金额按所选时间窗口内的准确人民币金额累计；模糊金额、金额冲突及尚未折算的金额不计入累计。</p>
+  <div class="board-results-heading"><div><strong id="board-count"></strong><p id="board-summary"></p></div><div class="board-actions"><label>排序 <select id="board-sort"><option value="recent">最近融资</option><option value="amount">累计已披露金额</option><option value="name">企业名称</option></select></label><div role="group" aria-label="企业展示方式"><button id="board-cards" aria-pressed="true">卡片</button><button id="board-table" aria-pressed="false">表格</button></div></div></div>
+  <div id="board-content"></div><div id="board-pagination"></div>
+</section>
+<div id="tooltip" hidden></div>
+<div id="sector-tooltip" role="tooltip" hidden></div>
+<aside id="detail" hidden aria-label="企业详情"><button id="close" aria-label="关闭企业详情">×</button><div id="detail-body"></div><button id="detail-return" type="button">返回</button></aside>
+<footer><div><span class="key"></span> 企业星点 <span class="key hollow"></span> 技术标签<p>大小按窗口内已披露金额分档 · <span title="描边表示窗口内没有可计入累计的准确人民币金额，包括未披露、模糊金额、金额冲突及尚未折算的情况。">未披露准确金额有描边</span> · 外圈表示窗口末日前 30 天融资</p><p id="quality"></p></div><div class="controls"><small>拖动旋转 · 滚轮缩放 · 点击探索</small><button id="reset">重置视角</button></div></footer>
+<div id="notice" role="status">星图加载中…</div>
+<button id="capital-entry" type="button">查看资本分析 <span aria-hidden="true">⌄</span></button>
+</section>
+<section id="capital-analysis" aria-label="资本分析"></section>
+<link rel="stylesheet" href="./assets/capital.css?v=20261130-observation-modes">
+<script type="module" src="./assets/sky.js?v=20261201-footer"></script>
+<script type="module" src="./assets/capital.js?v=20261130-observation-modes"></script>
+</body></html>
